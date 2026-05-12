@@ -1,6 +1,6 @@
 import * as React from "react"
 import { View } from "@tarojs/components"
-import { type ITouchEvent } from "@tarojs/taro"
+
 import { cn } from "@/lib/utils"
 
 const TabsContext = React.createContext<{
@@ -27,12 +27,12 @@ const Tabs = React.forwardRef<
     }
 
   return (
-      <TabsContext.Provider value={{ value, onValueChange: handleValueChange }}>
-        <View
-          ref={ref}
-          className={cn(className)}
-          {...props}
-        />
+    <TabsContext.Provider value={{ value, onValueChange: handleValueChange }}>
+      <View
+        ref={ref}
+        className={cn("flex flex-col", className)}
+        {...props}
+      />
     </TabsContext.Provider>
   )
 })
@@ -41,16 +41,18 @@ Tabs.displayName = "Tabs"
 const TabsList = React.forwardRef<
   React.ElementRef<typeof View>,
   React.ComponentPropsWithoutRef<typeof View>
->(({ className, ...props }, ref) => (
-  <View
-    ref={ref}
-    className={cn(
-      "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
-      className
-    )}
-    {...props}
-  />
-))
+>(({ className, ...props }, ref) => {
+  return (
+    <View
+      ref={ref}
+      className={cn(
+        "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+})
 TabsList.displayName = "TabsList"
 
 const TabsTrigger = React.forwardRef<
@@ -63,7 +65,8 @@ const TabsTrigger = React.forwardRef<
     const context = React.useContext(TabsContext)
     const isActive = context?.value === value
     
-    const handleClick = (e: ITouchEvent) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const handleClick = (e: any) => {
         if (disabled) return
         context?.onValueChange?.(value)
         onClick?.(e)

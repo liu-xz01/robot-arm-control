@@ -1,6 +1,6 @@
 import * as React from "react"
 import { View } from "@tarojs/components"
-import Taro, { type ITouchEvent } from "@tarojs/taro"
+import Taro from '@tarojs/taro'
 
 import { cn } from "@/lib/utils"
 
@@ -79,7 +79,8 @@ const Slider = React.forwardRef<
     }
   }
 
-  const handleTouchStart = (e: ITouchEvent) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleTouchStart = (e: any) => {
     if (disabled) return
     setIsDragging(true)
     // Try to update rect on touch start in case of layout changes
@@ -92,7 +93,7 @@ const Slider = React.forwardRef<
           setRect({ left: measuredRect.left, top: measuredRect.top, width: measuredRect.width, height: measuredRect.height })
           rectRef.current = { left: measuredRect.left, top: measuredRect.top, width: measuredRect.width, height: measuredRect.height }
           // If we have a touch event, update value immediately after getting fresh rect
-          const touch = e.touches[0] || e.changedTouches[0]
+          const touch = e.touches?.[0] || e.changedTouches?.[0]
           if (touch) {
              updateValue(touch.pageX, touch.pageY, rectRef.current)
           }
@@ -135,18 +136,20 @@ const Slider = React.forwardRef<
     }
   }
 
-  const handleTouchMove = (e: ITouchEvent) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleTouchMove = (e: any) => {
     if (disabled) return
-    const touch = e.touches[0] || e.changedTouches[0]
+    const touch = e.touches?.[0] || e.changedTouches?.[0]
     if (touch) {
       updateValue(touch.pageX, touch.pageY)
     }
   }
 
-  const handleTouchEnd = (e: ITouchEvent) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleTouchEnd = (e: any) => {
     if (disabled) return
     setIsDragging(false)
-    const touch = e.touches[0] || e.changedTouches[0]
+    const touch = e.touches?.[0] || e.changedTouches?.[0]
     if (touch) {
       updateValue(touch.pageX, touch.pageY)
     }
