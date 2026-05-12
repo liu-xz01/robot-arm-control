@@ -39,6 +39,9 @@
   ],
   "dependencies": {
     "@babel/runtime": "^7.24.4",
+    "@capacitor/android": "5.7.0",
+    "@capacitor/cli": "5.7.0",
+    "@capacitor/core": "5.7.0",
     "@tarojs/components": "4.1.9",
     "@tarojs/helper": "4.1.9",
     "@tarojs/plugin-framework-react": "4.1.9",
